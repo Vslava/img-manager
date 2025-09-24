@@ -10,39 +10,24 @@
 **Purpose**: Represents uploaded photo files with associated metadata  
 **Storage**: Database record + filesystem file
 
-```typescript
-interface Photo {
-  // Primary identification
-  id: string;                    // UUID v4 primary key
-  
-  // File information
-  filename: string;              // Original filename (sanitized)
-  storedFilename: string;        // UUID-based stored filename
-  filePath: string;              // Relative path from uploads root
-  fileSize: number;              // File size in bytes
-  mimeType: string;              // MIME type (image/jpeg, image/png, etc.)
-  
-  // Image metadata
-  width: number;                 // Image width in pixels
-  height: number;                // Image height in pixels
-  aspectRatio: number;           // Calculated width/height ratio
-  
-  // Timestamps
-  uploadedAt: Date;              // Upload timestamp (for ordering)
-  createdAt: Date;               // Record creation timestamp
-  updatedAt: Date;               // Record update timestamp
-}
-```
+**TypeScript Interface**: Auto-generated from OpenAPI schema (see `contracts/openapi.yaml` Photo component)
+
+Key fields from OpenAPI specification:
+- `id`, `filename`, `storedFilename`, `filePath`, `fileUrl` (file identification)
+- `fileSize`, `mimeType` (file properties)  
+- `width`, `height`, `aspectRatio` (photo metadata)
+- `uploadedAt`, `createdAt`, `updatedAt` (timestamps)
 
 **Validation Rules**:
 - `id`: Required, unique, UUID format
 - `filename`: Required, max 255 characters, sanitized for filesystem
 - `storedFilename`: Required, unique, UUID + original extension
 - `filePath`: Required, follows pattern `/YYYY/MM/DD/uuid.ext`
+- `fileUrl`: Required, valid URL format, constructed from base URL + filePath
 - `fileSize`: Required, positive integer, reasonable max limit (e.g., 50MB)
 - `mimeType`: Required, must be in allowed list: `image/jpeg`, `image/png`, `image/webp`, `image/gif`
-- `width`, `height`: Required, positive integers, extracted from image
-- `aspectRatio`: Calculated field, `width / height`
+- `width`, `height`: Required, positive integers, extracted from photo
+- `aspectRatio`: Calculated field, `width / height`, extreme ratios (< 0.1 or > 10.0) flagged for special grid handling
 - `uploadedAt`: Required, defaults to current timestamp
 
 **State Transitions**:
@@ -82,6 +67,7 @@ CREATE TABLE photos (
     filename TEXT NOT NULL,
     stored_filename TEXT UNIQUE NOT NULL,
     file_path TEXT NOT NULL,
+    file_url TEXT NOT NULL,
     file_size INTEGER NOT NULL CHECK(file_size > 0),
     mime_type TEXT NOT NULL CHECK(mime_type IN ('image/jpeg', 'image/png', 'image/webp', 'image/gif')),
     width INTEGER NOT NULL CHECK(width > 0),
@@ -111,6 +97,9 @@ export class PhotoEntity {
 
   @Column('varchar', { length: 500 })
   filePath: string;
+
+  @Column('varchar', { length: 1000 })
+  fileUrl: string;
 
   @Column('integer', { unsigned: true })
   fileSize: number;
@@ -159,16 +148,12 @@ uploads/
 │   │       └── ...
 │   └── 10/
 │       └── ...
-└── thumbnails/ (future enhancement)
-    └── 2025/
-        └── ...
 ```
 
 **Path Generation Rules**:
 - Base path: `uploads/YYYY/MM/DD/`
 - Filename: `${uuid}.${originalExtension}`
 - Automatic directory creation on upload
-- Thumbnails in parallel structure (future)
 
 ## Business Rules & Constraints
 
@@ -183,6 +168,7 @@ uploads/
 - **Ordering**: Chronological by upload time (oldest first)
 - **Scaling**: Proportional to maintain aspect ratios
 - **Row height**: Calculated to fit photos uniformly
+- **Extreme aspect ratios**: Photos with ratios < 0.1 (very tall) or > 10.0 (very wide) are constrained to prevent grid distortion
 
 ### Deletion Rules
 - **Access**: Anonymous users can delete any photo (per requirements)
@@ -199,7 +185,7 @@ uploads/
 
 ### Performance Considerations
 - **Index on uploaded_at**: Optimizes gallery loading
-- **Index on mime_type**: Supports filtering by image type
+- **Index on mime_type**: Supports filtering by photo type
 - **Batch inserts**: For multiple file uploads
 - **Connection pooling**: TypeORM configuration
 

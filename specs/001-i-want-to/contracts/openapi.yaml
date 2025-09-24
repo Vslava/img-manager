@@ -170,7 +170,7 @@ paths:
   /uploads/{year}/{month}/{day}/{filename}:
     get:
       summary: Serve photo file
-      description: Static file serving for photo images
+      description: Static file serving for photo files
       operationId: servePhotoFile
       tags: [Files]
       parameters:
@@ -260,16 +260,16 @@ components:
         mimeType:
           type: string
           enum: ["image/jpeg", "image/png", "image/webp", "image/gif"]
-          description: Image MIME type
+          description: Photo MIME type
           example: "image/jpeg"
         width:
           type: integer
-          description: Image width in pixels
+          description: Photo width in pixels
           minimum: 1
           example: 1920
         height:
           type: integer
-          description: Image height in pixels
+          description: Photo height in pixels
           minimum: 1
           example: 1080
         aspectRatio:

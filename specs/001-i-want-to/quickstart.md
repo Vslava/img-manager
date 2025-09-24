@@ -1,7 +1,7 @@
 # Quickstart Guide: Photo Gallery System
 
 **Feature**: Photo Gallery with Grid Display  
-**Architecture**: NestJS backend + React frontend  
+**Architecture**: NestJS backend + React 18+ frontend  
 **Database**: SQLite + Local filesystem
 
 ## Prerequisites
@@ -104,7 +104,7 @@ Open browser to `http://localhost:3001` and verify:
 3. **Verify removal**:
    - Photo disappears from grid immediately
    - Grid reflows to fill gap
-   - File removed from server storage
+   - File removed from local filesystem storage
 
 ## API Testing
 
@@ -164,10 +164,12 @@ npm run test:system
 ## Performance Benchmarks
 
 ### Expected Performance
-- **Photo upload**: < 2s for 10MB file on local network
-- **Grid loading**: < 500ms for 100 photos
-- **Fullscreen display**: < 200ms transition time
-- **Grid responsiveness**: 60fps smooth scrolling
+*Note: Performance targets are for local development environment. Internet upload speeds depend on connection bandwidth.*
+
+- **Photo upload**: < 2s for 10MB file on local network (application processing time only)
+- **Grid loading**: < 500ms for 100 photos (UI rendering time)
+- **Fullscreen display**: < 200ms transition time (modal display)
+- **Grid responsiveness**: 60fps smooth scrolling (client-side performance)
 
 ### Load Testing
 ```bash

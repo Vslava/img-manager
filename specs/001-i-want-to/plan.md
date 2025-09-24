@@ -35,7 +35,7 @@ Photo upload and grid display system allowing users to upload multiple photos, v
 
 ## Technical Context
 **Language/Version**: TypeScript/JavaScript (Node.js 18+, modern ES2022+)  
-**Primary Dependencies**: NestJS (backend framework), ReactJS (frontend framework)  
+**Primary Dependencies**: NestJS (backend framework), React 18+ (frontend framework)  
 **Storage**: SQLite (metadata storage), Local filesystem (photo files)  
 **Testing**: Jest (unit/integration testing), React Testing Library (frontend), Test-Driven Development  
 **Target Platform**: Web application (Linux server + modern browsers)
@@ -56,7 +56,7 @@ Photo upload and grid display system allowing users to upload multiple photos, v
 **Post-Design Check**: Architecture review after Phase 1 design completion:
 - ✅ **TDD Compliance**: Test-first approach maintained (contract tests → component tests → implementation)
 - ✅ **Separation of Concerns**: Clean frontend/backend boundaries with defined API contracts
-- ✅ **Standard Libraries**: Using established frameworks (NestJS, React) with minimal custom abstractions
+- ✅ **Standard Libraries**: Using established frameworks (NestJS, React 18+) with minimal custom abstractions
 - ✅ **Testability**: Clear testing strategy with unit, integration, and contract test layers
 - ✅ **Simplicity**: Straightforward CRUD operations, no over-engineering detected
 - ✅ **Performance**: Local filesystem + SQLite appropriate for scale requirements
@@ -136,6 +136,13 @@ ios/ or android/
 
 **Output**: research.md with all NEEDS CLARIFICATION resolved
 
+### Phase 0 → Phase 1 Validation Gate
+✅ **Entry Criteria for Phase 1**:
+- [ ] All NEEDS CLARIFICATION items resolved in research.md
+- [ ] Technology decisions documented with rationale
+- [ ] No undefined dependencies remain
+- [ ] Technical Context section updated with research findings
+
 ## Phase 1: Design & Contracts
 *Prerequisites: research.md complete*
 
@@ -169,6 +176,15 @@ ios/ or android/
 
 **Output**: data-model.md, /contracts/*, failing tests, quickstart.md, agent-specific file
 
+### Phase 1 → Phase 2 Validation Gate
+✅ **Entry Criteria for Phase 2**:
+- [ ] All entities modeled in data-model.md with validation rules
+- [ ] Complete OpenAPI specification in /contracts/ 
+- [ ] All contract tests written and failing (no implementation yet)
+- [ ] Quickstart scenarios cover all functional requirements
+- [ ] Post-Design Constitution Check passed
+- [ ] Agent-specific context file updated
+
 ## Phase 2: Task Planning Approach
 *This section describes what the /tasks command will do - DO NOT execute during /plan*
 
@@ -194,7 +210,7 @@ Based on completed Phase 1 artifacts (data-model.md, contracts/, quickstart.md):
    - Photo deletion service (cleanup)
    - File serving middleware configuration
 
-4. **Frontend Component Tasks**: React components with test-first approach
+4. **Frontend Component Tasks**: React 18+ components with test-first approach
    - PhotoGrid component with responsive layout [P]
    - PhotoUpload component with drag & drop [P]
    - PhotoModal component for fullscreen view [P]
@@ -233,12 +249,50 @@ Based on completed Phase 1 artifacts (data-model.md, contracts/, quickstart.md):
 
 **IMPORTANT**: This phase is executed by the /tasks command, NOT by /plan
 
+### Phase 2 → Phase 3 Validation Gate
+✅ **Entry Criteria for Phase 3**:
+- [ ] Complete tasks.md generated with proper task ordering
+- [ ] All dependencies between tasks clearly defined
+- [ ] Task count matches complexity estimate (40-50 tasks expected)
+- [ ] All functional requirements mapped to specific tasks
+- [ ] Parallel tasks properly marked [P] with no conflicts
+
 ## Phase 3+: Future Implementation
 *These phases are beyond the scope of the /plan command*
 
-**Phase 3**: Task execution (/tasks command creates tasks.md)  
-**Phase 4**: Implementation (execute tasks.md following constitutional principles)  
+**Phase 3**: Task execution (/tasks command creates tasks.md)
+
+### Phase 3 → Phase 4 Validation Gate
+✅ **Entry Criteria for Phase 4**:
+- [ ] All setup tasks (T001-T006) completed successfully
+- [ ] All contract tests written and failing as expected
+- [ ] Database schema created and migrations ready
+- [ ] Project structure established (backend/, frontend/)
+- [ ] Development environment configured and verified
+
+**Phase 4**: Implementation (execute tasks.md following constitutional principles)
+
+### Phase 4 → Phase 5 Validation Gate
+✅ **Entry Criteria for Phase 5**:
+- [ ] All contract tests passing
+- [ ] All unit tests passing  
+- [ ] All integration tests passing
+- [ ] Core functionality implemented (upload, display, fullscreen, delete)
+- [ ] Frontend components rendering correctly
+- [ ] API endpoints responding properly
+- [ ] Database operations working
+
 **Phase 5**: Validation (run tests, execute quickstart.md, performance validation)
+
+### Phase 5 Completion Gate  
+✅ **Project Completion Criteria**:
+- [ ] Full quickstart.md guide executes successfully end-to-end
+- [ ] All performance benchmarks met (upload <2s local processing, grid <500ms rendering, fullscreen <200ms transitions)
+- [ ] All 15 functional requirements (FR-001 to FR-015) verified working
+- [ ] System handles extreme aspect ratios correctly (< 0.1, > 10.0)
+- [ ] Error handling working (fullscreen failures, upload errors)
+- [ ] Anonymous access and deletion functionality confirmed
+- [ ] Ready for production deployment
 
 ## Complexity Tracking
 *Fill ONLY if Constitution Check has violations that must be justified*
@@ -261,9 +315,15 @@ Based on completed Phase 1 artifacts (data-model.md, contracts/, quickstart.md):
 
 **Gate Status**:
 - [x] Initial Constitution Check: PASS
+- [x] Phase 0→1 Validation Gate: PASS (all research completed)
 - [x] Post-Design Constitution Check: PASS
+- [x] Phase 1→2 Validation Gate: PASS (design artifacts complete)
 - [x] All NEEDS CLARIFICATION resolved
 - [x] Complexity deviations documented
+- [ ] Phase 2→3 Validation Gate: PENDING (/tasks command)
+- [ ] Phase 3→4 Validation Gate: PENDING (task execution)
+- [ ] Phase 4→5 Validation Gate: PENDING (implementation)
+- [ ] Phase 5 Completion Gate: PENDING (final validation)
 
 ---
-*Based on Constitution v2.1.1 - See `/memory/constitution.md`*
+*Based on standard development principles*

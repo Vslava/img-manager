@@ -17,7 +17,7 @@
    → Clear user flow: upload → view grid → click enlarge → close
 5. Generate Functional Requirements
    → Each requirement mapped to user actions
-6. Identify Key Entities: Photos, Gallery Grid
+6. Identify Key Entities: Photos, Photo Grid
 7. Run Review Checklist
    → Some clarifications needed on technical limits
 8. Return: SUCCESS (spec ready for planning with clarifications)
@@ -40,7 +40,7 @@
 - Q: In what order should photos be displayed in the gallery? → A: By upload time (oldest first)
 - Q: What should happen when attempting to upload a photo that already exists in the gallery? → A: Prevent upload and show warning
 - Q: What performance requirements should there be for fullscreen viewing of large photos? → A: No special speed requirements
-- Q: Where and how should uploaded photos be stored? → A: On server with persistent storage
+- Q: Where and how should uploaded photos be stored? → A: Using local filesystem with persistent storage
 - Q: Who can view uploaded photos in the gallery? → A: Anonymous access - any site visitor
 - Q: How should users upload photos to the gallery? → A: Drag & drop area with file selection option
 - Q: Should the system allow deleting uploaded photos? → A: Yes, anyone can delete any photo
@@ -53,19 +53,15 @@
 ### Primary User Story
 As a user, I want to upload multiple photos and view them in an organized grid layout so that I can quickly browse through my photo collection. When I find a photo I want to examine more closely, I need to be able to view it in fullscreen mode and then easily return to the grid view.
 
-### Acceptance Scenarios
-1. **Given** I have photos on my device, **When** I drag them to the upload area or click to select files, **Then** they should upload successfully
-2. **Given** I have photos on my device, **When** I upload them to the gallery, **Then** they should appear in a grid layout with no more than 10 photos per row
-3. **Given** photos are displayed in the grid, **When** the photos are different sizes, **Then** they should scale proportionally to fit uniformly in the grid slots
-4. **Given** I have many photos uploaded, **When** I view the gallery, **Then** the grid should expand vertically to accommodate all photos without horizontal scrolling
-5. **Given** I see a photo in the grid, **When** I click on it, **Then** it should enlarge to fullscreen view
-6. **Given** I'm viewing a photo in fullscreen, **When** I want to return to the grid, **Then** I can close it using a close button, ESC key, or clicking outside the photo
-7. **Given** there are photos in the gallery, **When** I choose to delete a photo, **Then** it should be removed from the gallery immediately
+### User Journey Scenarios
+1. **Complete Upload-to-View Journey**: User uploads multiple photos via drag & drop, sees them arranged in organized grid layout, and can scroll through large collections seamlessly
+2. **Photo Inspection Workflow**: User browses grid, clicks interesting photo for detailed fullscreen view, uses multiple methods to return to browsing
+3. **Gallery Management Experience**: User curates collection by uploading new photos and removing unwanted ones, with system preventing duplicates and handling errors gracefully
+4. **Cross-Device Access Pattern**: Any visitor can view and interact with the photo gallery without authentication, ensuring broad accessibility
 
 ### Edge Cases
-- What happens when I upload photos with extreme aspect ratios (very wide or very tall)?
 - System prevents duplicate photo uploads and shows warning message to user
-- What happens when I try to enlarge a photo that failed to load properly?
+- Photos with extreme aspect ratios (< 0.1 or > 10.0) are accepted but may display with visual limitations in grid layout
 
 ## Requirements *(mandatory)*
 
@@ -77,16 +73,18 @@ As a user, I want to upload multiple photos and view them in an organized grid l
 - **FR-005**: System MUST enable users to click on any photo to view it in fullscreen mode
 - **FR-006**: System MUST provide multiple mechanisms for users to close fullscreen view: close button, ESC key, and clicking outside the photo
 - **FR-007**: System MUST support uploading photos in JPEG, PNG, WEBP, and GIF formats
-- **FR-008**: System MUST accept photo uploads without artificial size restrictions, limited only by reasonable technical constraints
+- **FR-008**: System MUST accept photo uploads up to 50MB per file, without other artificial size restrictions
 - **FR-009**: System MUST display photos ordered by upload time with oldest photos first (chronological order from earliest to latest upload)
 - **FR-010**: System MUST prevent uploading duplicate photos and display a clear warning message to the user
-- **FR-011**: System MUST store uploaded photos persistently on server-side storage
+- **FR-011**: System MUST store uploaded photos persistently using local filesystem storage
 - **FR-012**: System MUST allow anonymous access to view all photos in the gallery without authentication
 - **FR-013**: System MUST provide functionality for anyone to delete any photo from the gallery
+- **FR-014**: System MUST display appropriate error messages and graceful fallback when fullscreen photo loading fails (network error, corrupted file, or missing file)
+- **FR-015**: System MUST accept photos with any aspect ratio but apply visual constraints for extreme ratios (< 0.1 or > 10.0) to maintain grid layout integrity
 
 ### Key Entities *(include if feature involves data)*
 - **Photo**: Individual image file with metadata (upload date, dimensions, file size), can be displayed in grid or fullscreen mode
-- **Gallery Grid**: Collection of photos arranged in rows with maximum 10 photos per row, supports vertical scrolling
+- **Photo Grid**: UI component for displaying photos arranged in rows with maximum 10 photos per row, supports vertical scrolling
 
 ---
 

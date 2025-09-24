@@ -103,7 +103,6 @@
 ## Performance Considerations
 
 ### Image Optimization
-- Generate thumbnails on upload
 - WebP format conversion where supported
 - Proper cache headers for static serving
 - Progressive JPEG for large images

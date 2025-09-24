@@ -2,11 +2,11 @@
 
 **Input**: Design documents from `/specs/001-i-want-to/`  
 **Prerequisites**: research.md, data-model.md, contracts/, quickstart.md  
-**Tech Stack**: NestJS + React + TypeScript + SQLite + TypeORM
+**Tech Stack**: NestJS + React 18+ + TypeScript + SQLite + TypeORM
 
 ## Execution Flow (main)
 ```
-1. Load research.md → Extract: NestJS, React, SQLite, TDD approach
+1. Load research.md → Extract: NestJS, React 18+, SQLite, TDD approach
 2. Load data-model.md → Extract: Photo entity, database schema  
 3. Load contracts/ → Extract: 5 API endpoints, Photo/Error schemas
 4. Load quickstart.md → Extract: 4 user test scenarios
@@ -28,7 +28,7 @@
 ## Path Conventions
 - **Backend**: `backend/src/`, `backend/test/`
 - **Frontend**: `frontend/src/`, `frontend/test/`  
-- **Database**: SQLite file at `backend/data/gallery.db`
+- **Database**: SQLite file at `./data/gallery.db` (relative to backend directory)
 
 ## Phase 3.1: Setup
 - [ ] T001 Create monorepo structure with backend/ and frontend/ directories
@@ -44,13 +44,14 @@
 - [ ] T008 [P] Contract test POST /api/photos in backend/test/contract/photos-post.spec.ts  
 - [ ] T009 [P] Contract test GET /api/photos/{id} in backend/test/contract/photos-get-by-id.spec.ts
 - [ ] T010 [P] Contract test DELETE /api/photos/{id} in backend/test/contract/photos-delete.spec.ts
-- [ ] T011 [P] Contract test GET /uploads/{path} in backend/test/contract/static-files.spec.ts
+- [ ] T011 [P] Contract test GET /api/uploads/{path} in backend/test/contract/static-files.spec.ts
 - [ ] T012 [P] Integration test photo upload flow in backend/test/integration/upload-flow.spec.ts
 - [ ] T013 [P] Integration test grid display in frontend/src/components/PhotoGrid/PhotoGrid.test.tsx
-- [ ] T014 [P] Integration test fullscreen view in frontend/src/components/PhotoModal/PhotoModal.test.tsx
+- [ ] T014 [P] Integration test fullscreen view and error handling in frontend/src/components/PhotoModal/PhotoModal.test.tsx
 - [ ] T015 [P] Integration test photo deletion in frontend/src/components/PhotoGrid/PhotoGrid.delete.test.tsx
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
+- [ ] T015.1 [P] Generate TypeScript interfaces from OpenAPI schema in frontend/src/types/api.ts
 - [ ] T016 [P] Photo entity with TypeORM decorators in backend/src/entities/Photo.entity.ts
 - [ ] T017 [P] Photo repository interface in backend/src/repositories/photo.repository.ts
 - [ ] T018 PhotoService CRUD operations in backend/src/services/photo.service.ts
@@ -59,12 +60,13 @@
 - [ ] T021 PhotoController with multer integration in backend/src/controllers/photo.controller.ts
 - [ ] T022 Static file serving middleware in backend/src/middleware/static-files.middleware.ts
 - [ ] T023 [P] PhotoGrid React component in frontend/src/components/PhotoGrid/PhotoGrid.tsx
-- [ ] T024 [P] PhotoModal React component in frontend/src/components/PhotoModal/PhotoModal.tsx
+- [ ] T024 [P] PhotoModal React component with error handling for load failures in frontend/src/components/PhotoModal/PhotoModal.tsx
 - [ ] T025 [P] FileUpload React component in frontend/src/components/FileUpload/FileUpload.tsx
 - [ ] T026 [P] API client service in frontend/src/services/api.service.ts
+- [ ] T026.1 [P] CSS Grid proportional scaling styles with extreme aspect ratio handling in frontend/src/components/PhotoGrid/PhotoGrid.module.css
 
 ## Phase 3.4: Integration
-- [ ] T027 Database migration for photos table in backend/src/migrations/001-create-photos.ts
+- [ ] T027 Database migration for photos table with fileUrl field in backend/src/migrations/001-create-photos.ts
 - [ ] T028 Multer configuration for file uploads in backend/src/config/multer.config.ts  
 - [ ] T029 Global exception filter in backend/src/filters/global-exception.filter.ts
 - [ ] T030 CORS and security middleware in backend/src/main.ts
@@ -85,12 +87,14 @@
 
 ## Dependencies
 - Setup (T001-T006) before all other phases
-- Tests (T007-T015) before implementation (T016-T026)
+- Tests (T007-T015) before implementation (T015.1-T026.1)
+- T015.1 (TypeScript types generation) blocks T023, T024, T025, T026 (frontend components using API types)
 - T016 (Photo entity) blocks T017, T018, T027
 - T018 (PhotoService) blocks T021 (PhotoController)  
 - T021 (PhotoController) blocks T030 (main.ts integration)
+- T023 (PhotoGrid component) blocks T026.1 (CSS Grid styles)
 - T027 (migration) blocks T033 (environment setup)
-- Core implementation (T016-T026) before integration (T027-T033)
+- Core implementation (T015.1-T026.1) before integration (T027-T033)
 - Integration (T027-T033) before polish (T034-T042)
 
 ## Parallel Example
@@ -100,7 +104,7 @@ Task: "Contract test GET /api/photos in backend/test/contract/photos-get.spec.ts
 Task: "Contract test POST /api/photos in backend/test/contract/photos-post.spec.ts"
 Task: "Contract test GET /api/photos/{id} in backend/test/contract/photos-get-by-id.spec.ts"
 Task: "Contract test DELETE /api/photos/{id} in backend/test/contract/photos-delete.spec.ts"
-Task: "Contract test GET /uploads/{path} in backend/test/contract/static-files.spec.ts"
+Task: "Contract test GET /api/uploads/{path} in backend/test/contract/static-files.spec.ts"
 
 # Launch T016, T017, T019, T020 entity/utils together:
 Task: "Photo entity with TypeORM decorators in backend/src/entities/Photo.entity.ts"
@@ -116,6 +120,8 @@ Task: "Image metadata extraction in backend/src/utils/image-metadata.utils.ts"
 - File uploads limited to 50MB per research.md
 - SQLite database with TypeORM for development simplicity
 - Grid displays max 10 photos per row per data-model.md
+- T026.1 implements proportional scaling CSS per FR-003 requirement with extreme aspect ratio constraints per FR-015
+- T015.1 eliminates TypeScript/OpenAPI duplication via automated code generation
 
 ## Task Generation Rules
 *Applied during analysis*
@@ -134,7 +140,7 @@ Task: "Image metadata extraction in backend/src/utils/image-metadata.utils.ts"
    - Frontend components based on user interactions
 
 4. **From Research** (tech stack):
-   - NestJS + React → separate project setup tasks [P]
+   - NestJS + React 18+ → separate project setup tasks [P]
    - TypeScript + linting → configuration tasks [P]
    - SQLite + TypeORM → database setup tasks
 
