@@ -35,7 +35,7 @@
 - [x] T002 [P] Initialize NestJS project with TypeScript in backend/
 - [x] T003 [P] Initialize React project with TypeScript in frontend/
 - [x] T004 [P] Configure TypeORM with SQLite in backend/src/config/database.config.ts
-- [ ] T005 [P] Configure ESLint and Prettier for backend/
+- [x] T005 [P] Configure ESLint and Prettier for backend/
 - [ ] T006 [P] Configure ESLint and Prettier for frontend/
 
 ## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
