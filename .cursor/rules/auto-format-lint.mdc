@@ -1,0 +1,53 @@
+# Auto-format and Lint Rules
+
+## Automatic Code Formatting and Linting
+
+1. **Always format code before saving or committing**:
+   - Use Prettier for consistent code formatting
+   - Apply ESLint fixes automatically
+   - Ensure code follows project standards
+
+2. **Backend formatting (NestJS/TypeScript)**:
+   - Run `npm run format` in backend directory for Prettier formatting
+   - Run `npm run lint` in backend directory for ESLint fixes
+   - Use the configured ESLint + Prettier setup from eslint.config.mjs
+
+3. **Frontend formatting (React/TypeScript)**:
+   - Use built-in React Scripts linting
+   - Format TypeScript/TSX files consistently
+   - Apply React-specific linting rules
+
+4. **File-specific formatting**:
+   - TypeScript/JavaScript: Apply Prettier + ESLint rules
+   - JSON: Format with proper indentation (2 spaces)
+   - Markdown: Format consistently
+   - YAML: Use 2-space indentation
+
+5. **Pre-commit formatting**:
+   - Always format changed files before git commits
+   - Fix linting errors automatically when possible
+   - Ensure consistent code style across the project
+
+6. **IDE Integration**:
+   - Format on save should be enabled
+   - Show linting errors inline
+   - Auto-fix imports and unused variables
+
+7. **Configuration precedence**:
+   - Backend: Use eslint.config.mjs and prettier config
+   - Frontend: Use React Scripts ESLint config
+   - Respect .prettierrc and .eslintrc files when present
+
+## Commands to run formatting:
+
+Backend:
+```bash
+cd backend && npm run format && npm run lint
+```
+
+Frontend:
+```bash
+cd frontend && npx prettier --write "src/**/*.{ts,tsx,js,jsx,json,css,md}"
+```
+
+Apply this rule automatically for all code changes and file saves.
