@@ -23,6 +23,9 @@ alwaysApply: true
 
 **Important**: All tests MUST use shared API types from `src/types/api.types.ts` - never define local interfaces!
 
+**Critical**: No TODO comments in tests! Use tracked tasks instead (see `.cursor/rules/technical-debt-management.mdc`)
+
 For detailed examples, see:
 - `.cursor/rules/test-types-classification.mdc` (test type definitions)
 - `.cursor/rules/test-generation-with-shared-types.mdc` (shared types usage)
+- `.cursor/rules/technical-debt-management.mdc` (debt management)

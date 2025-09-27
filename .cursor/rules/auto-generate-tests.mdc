@@ -18,3 +18,5 @@ alwaysApply: true
 10. Prioritize tests that prevent regressions and clarify requirements.
 
 This rule applies to all coding tasks without exception.
+
+**IMPORTANT**: Never leave TODO comments in code! Create tracked tasks instead (see `.cursor/rules/technical-debt-management.mdc`)

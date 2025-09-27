@@ -1,0 +1,196 @@
+---
+description: "Rule for managing technical debt by converting inline TODOs into tracked tasks"
+globs: "**/*.ts,**/*.tsx,**/*.js,**/*.jsx,**/*.spec.ts,**/*.test.ts"
+alwaysApply: true
+---
+
+# Technical Debt Management Rule
+
+## Overview
+Prevent accumulation of "hidden debt" by converting all inline TODO comments into trackable tasks in project planning documents.
+
+## Core Principle: No Hidden Technical Debt
+All future work, improvements, and unfinished functionality must be explicitly tracked in task management systems, not buried in code comments.
+
+## Anti-Patterns to Avoid
+
+### ❌ FORBIDDEN: Hidden TODO Comments
+```typescript
+// ❌ DON'T: Hidden debt in code
+// TODO: Add error handling when authentication is implemented
+// FIXME: This will break when we add user permissions
+// NOTE: When database integration is added, this should validate schema
+// When CORS middleware is implemented, this test will pass
+// For now, we skip this until X is configured
+```
+
+### ❌ FORBIDDEN: Vague Future References
+```typescript
+// ❌ DON'T: Vague commitments
+// This will be improved later
+// Temporary solution until proper implementation
+// Quick hack - fix this when we have time
+// Placeholder implementation
+```
+
+### ❌ FORBIDDEN: Conditional Implementation Comments
+```typescript
+// ❌ DON'T: Conditional logic descriptions
+// If Feature X gets implemented, change this to Y
+// Remove this code when migration is complete  
+// Update this method after API refactoring
+```
+
+## Required Approach: Tracked Tasks
+
+### ✅ CORRECT: Task Reference System
+```typescript
+// ✅ DO: Reference specific tracked task
+// See T043: Enhance error handling for authentication flows
+// See T157: Implement user permission validation  
+// See T089: Add database schema validation
+
+// ✅ DO: Link to concrete planning
+// Tracked in specs/001-feature/tasks.md as T025
+// GitHub Issue #47: CORS middleware integration
+// Jira Ticket ABC-123: Database migration completion
+```
+
+## Implementation Process
+
+### Step 1: Identify Technical Debt
+When writing code that needs future improvements:
+
+1. **Don't write inline TODOs**
+2. **Don't leave "When X happens" comments** 
+3. **Don't create temporary code without tracking**
+
+### Step 2: Create Tracked Tasks
+Instead, immediately create proper task entries:
+
+```markdown
+## Phase X.Y: Future Improvements
+- [ ] TXXXX: Add error handling for authentication flows in AuthService
+- [ ] TXXXX: Implement user permission validation (depends on T025)  
+- [ ] TXXXX: Add database schema validation (depends on T044)
+```
+
+### Step 3: Reference Tasks in Code
+Then reference the task in your code:
+
+```typescript
+export class AuthService {
+  authenticate(user: User) {
+    // See T043: Add comprehensive error handling
+    // Current implementation handles basic success/failure only
+    return this.basicAuth(user);
+  }
+}
+```
+
+## Task Creation Guidelines
+
+### Task Properties Must Include:
+1. **Unique ID**: T043, Issue #47, etc.
+2. **Clear Description**: What exactly needs to be done
+3. **Dependencies**: What other tasks must complete first
+4. **Context**: Why this improvement is needed
+5. **Priority/Phase**: When this should be addressed
+
+### Example Task Entry:
+```markdown
+- [ ] T043 Add comprehensive error handling in AuthService.authenticate() 
+  - **Context**: Current implementation only handles basic success/failure
+  - **Dependencies**: T025 (User permissions), T044 (Database schema)  
+  - **Priority**: Phase 4.2 (Post-MVP improvements)
+  - **Files**: backend/src/services/auth.service.ts
+```
+
+## Code Comment Standards
+
+### ✅ ACCEPTABLE Comments in Code:
+```typescript
+// See T043: Comprehensive error handling implementation
+// Tracked in GitHub Issue #47: CORS middleware
+// Business requirement from spec.md section 3.2
+// Performance optimization pending T089 completion
+```
+
+### ✅ ACCEPTABLE Temporary Code:
+```typescript
+// TEMPORARY: Simplified validation until T156 (Advanced validation rules)
+// Basic implementation satisfies current tests (see T007-T012)  
+// Minimal viable solution - enhanced in Phase 4 (see tasks.md)
+```
+
+### ❌ UNACCEPTABLE Comments:
+```typescript
+// TODO: Fix this somehow
+// This is broken but works for now
+// Will improve when we have time
+// Quick hack - remove later
+```
+
+## Benefits of This Approach
+
+### 1. Visibility & Accountability
+- All technical debt is visible in project planning
+- Can be prioritized alongside new features
+- Progress can be tracked and reported
+
+### 2. Dependency Management  
+- Tasks can have explicit dependencies
+- Prevents orphaned improvements
+- Enables proper planning sequences
+
+### 3. Context Preservation
+- Why was this deferred?
+- What needs to happen first?
+- When should this be addressed?
+
+### 4. Team Communication
+- Everyone sees what's planned for improvement
+- Can discuss priorities in planning meetings  
+- Prevents duplicate or conflicting improvements
+
+## Integration with Planning Systems
+
+### For tasks.md Projects:
+```markdown
+## Phase X.Y: Technical Debt Resolution
+- [ ] T043 Enhance error handling in AuthService (depends on T025)
+- [ ] T044 Add database schema validation (depends on T027)
+- [ ] T045 Implement CORS headers testing (depends on T030)
+```
+
+### For Issue Tracking Systems:
+```typescript
+// See GitHub Issue #47: CORS middleware integration
+// See Jira Ticket AUTH-123: User permission validation
+// See Linear Issue IMG-456: Database connection resilience
+```
+
+### For Documentation Systems:
+```typescript
+// Enhancement planned in architecture/improvements.md section 4.2
+// Tracked in specs/phase-2/technical-debt.md as TD-007
+// Future work outlined in docs/roadmap.md Q2 goals
+```
+
+## Enforcement Guidelines
+
+### Code Review Checklist:
+- [ ] No inline TODO comments without task references
+- [ ] No "When X is implemented" comments
+- [ ] No "temporary" code without task tracking
+- [ ] All debt references link to tracked items
+- [ ] Tasks have clear dependencies and context
+
+### Automated Checks:
+Consider adding linting rules to catch:
+- Comments containing "TODO" without task references
+- Comments containing "When", "temporary", "hack"  
+- Comments with vague future commitments
+
+## Rule Summary
+**Never leave technical debt hidden in code comments. Every improvement, fix, or future enhancement must be tracked as a concrete task with dependencies, context, and priority. Code comments should reference tracked items, not create invisible commitments.**

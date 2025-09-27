@@ -38,6 +38,14 @@
 - **Implementation Order**: 1) OpenAPI Contract → 2) Shared Types → 3) Failing Tests → 4) Implementation
 - **Test Type Separation**: Contract (schema validation) ≠ Integration (component interaction) ≠ E2E (user workflows)
 
+## Technical Debt Management (MANDATORY)
+- **No Hidden TODOs**: Never use "TODO:", "FIXME:", "When X is implemented..." comments in code
+- **Tracked Tasks Only**: All technical debt MUST be tracked as concrete tasks (TXXXX format)
+- **Task References**: Code comments MUST reference specific tasks ("See T043: Description")
+- **Dependencies**: Tasks MUST specify dependencies and context for proper scheduling
+- **Phase Planning**: Technical debt organized into phases with clear priorities
+- **Rule Reference**: See `.cursor/rules/technical-debt-management.mdc` for detailed guidelines
+
 ## Phase 3.1: Setup
 - [x] T001 Create monorepo structure with backend/ and frontend/ directories
 - [x] T002 [P] Initialize NestJS project with TypeScript in backend/
@@ -94,6 +102,12 @@
 - [ ] T041 Code cleanup and remove duplication
 - [ ] T042 Run quickstart.md manual testing scenarios
 
+## Phase 3.6: Test Improvements (AFTER Phase 3.4 Integration)
+- [ ] T043 Enhance contract test error handling simulation in backend/test/contract/photos-get.spec.ts (depends on T021+T029)
+- [ ] T044 Add database connection failure testing in contract tests (depends on T027)
+- [ ] T045 Verify CORS headers in contract tests (depends on T030)
+- [ ] T046 Add 500 error response schema validation (depends on T021+T029)
+
 ## Dependencies
 - Setup (T001-T006) before all other phases
 - Tests (T007-T015) before implementation (T015.1-T026.1)
@@ -105,6 +119,7 @@
 - T027 (migration) blocks T033 (environment setup)
 - Core implementation (T015.1-T026.1) before integration (T027-T033)
 - Integration (T027-T033) before polish (T034-T042)
+- Test improvements (T043-T046) after integration (T027-T033) is complete
 
 ## Parallel Example
 ```bash

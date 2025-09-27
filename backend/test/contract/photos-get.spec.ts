@@ -133,26 +133,25 @@ describe('Contract: GET /api/photos', () => {
       expect(typeof response.body.error).toBe('string');
       expect(typeof response.body.code).toBe('string');
 
-      // When PhotoController is implemented, this will test actual 500 errors
-      // For now, we test that error responses follow the contract
+      // See T043: Enhance contract test error handling simulation
+      // Currently tests basic error response structure
     });
   });
 
   describe('Error handling', () => {
     it('should handle database connection errors gracefully', async () => {
-      // This test will fail until database integration is properly implemented
-      // It drives the need for proper error handling in PhotoController
+      // See T044: Add database connection failure testing in contract tests
+      // This test drives the need for proper error handling in PhotoController
 
       const response = await request(app.getHttpServer())
         .get('/api/photos')
         .expect(404); // Currently returns 404, should return proper error when implemented
 
-      // When database integration is added, this should test:
-      // - Database connection failures return 500
-      // - Response follows Error schema from OpenAPI
-      // - Graceful degradation without crashes
+      // Basic validation until T044 implementation:
+      // - Database connection failures should return 500
+      // - Response should follow Error schema from OpenAPI
+      // - System should handle graceful degradation without crashes
 
-      // For now, this test documents expected behavior
       expect(response.status).toBeDefined();
     });
 
@@ -161,14 +160,13 @@ describe('Contract: GET /api/photos', () => {
         .get('/api/photos')
         .expect(404); // Currently 404, will be 200 when endpoint is implemented
 
+      // See T045: Verify CORS headers in contract tests
       // This test drives the need for CORS middleware implementation
-      // Currently will fail - no CORS headers present
       expect(response.headers).toHaveProperty('access-control-allow-origin');
       expect(response.headers).toHaveProperty('access-control-allow-methods');
       expect(response.headers).toHaveProperty('access-control-allow-headers');
 
-      // When CORS middleware is implemented, this test will pass
-      // This follows TDD: test fails first, then we implement CORS
+      // This follows TDD: test fails first, then we implement CORS (T030)
     });
   });
 });
