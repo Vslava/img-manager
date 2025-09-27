@@ -1,0 +1,208 @@
+---
+description: "Rule for generating tests with shared API types from OpenAPI contracts"
+globs: "**/*test.ts,**/*spec.ts,test/**/*.ts"
+alwaysApply: true
+---
+
+# Test Generation with Shared API Types Rule
+
+## Overview
+All tests MUST use shared TypeScript types derived from OpenAPI contracts to ensure consistency between tests, implementation, and API specifications.
+
+## Core Principle: Contract-First Testing
+Tests should never define their own interfaces when API contracts exist. Always import and use shared types.
+
+## Shared Types Location
+- **Backend**: `src/types/api.types.ts` - contains all OpenAPI-derived interfaces
+- **Frontend**: `src/types/api.ts` - contains client-side API interfaces
+- **Shared**: Both should derive from the same OpenAPI specification
+
+## Test Generation Rules
+
+### 1. Contract Tests (API Endpoint Testing)
+```typescript
+// ✅ CORRECT: Import shared types
+import { Photo, PhotosListResponse, ApiError } from '../../src/types/api.types';
+
+describe('Contract: GET /api/photos', () => {
+  it('should return photos matching OpenAPI schema', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/api/photos')
+      .expect(200);
+
+    // ✅ Use shared type for type assertion
+    const body = response.body as PhotosListResponse;
+    expect(body.photos).toBeDefined();
+    expect(body.totalCount).toBeDefined();
+  });
+});
+```
+
+```typescript
+// ❌ WRONG: Defining local interfaces
+interface LocalPhotoResponse {  // Don't do this!
+  id: string;
+  // ... other fields
+}
+```
+
+### 2. Integration Tests (Component Interaction)
+```typescript
+// ✅ Import shared types for service testing
+import { Photo, PhotoUploadResponse } from '../../src/types/api.types';
+
+describe('PhotoService Integration', () => {
+  it('should create photo with correct type', async () => {
+    const result: Photo = await photoService.create(photoData);
+    expect(result.id).toMatch(/^[a-f0-9-]{36}$/);
+  });
+});
+```
+
+### 3. Unit Tests (Isolated Components)
+```typescript
+// ✅ Even unit tests should use shared types when testing API-related code
+import { Photo } from '../types/api.types';
+
+describe('PhotoController Unit', () => {
+  it('should return typed photo response', async () => {
+    const mockPhoto: Photo = createMockPhoto();
+    const result = await controller.getPhotoById('123');
+    expect(result).toEqual<Photo>(mockPhoto);
+  });
+});
+```
+
+### 4. Frontend Tests (React Components)
+```typescript
+// ✅ Frontend tests use shared API types
+import { Photo, PhotosListResponse } from '../types/api';
+
+describe('PhotoGrid Component', () => {
+  it('should render photos from API response', () => {
+    const mockResponse: PhotosListResponse = {
+      photos: [createMockPhoto()],
+      totalCount: 1
+    };
+    render(<PhotoGrid data={mockResponse} />);
+  });
+});
+```
+
+## Type Safety Requirements
+
+### 1. Always Use Type Assertions
+```typescript
+// ✅ CORRECT: Type assertion with shared type
+const body = response.body as PhotosListResponse;
+
+// ❌ WRONG: No type information
+const body = response.body;
+```
+
+### 2. Mock Data Must Match Types
+```typescript
+// ✅ CORRECT: Mock implements shared interface
+const createMockPhoto = (): Photo => ({
+  id: 'uuid-here',
+  filename: 'test.jpg',
+  // ... all required fields from Photo interface
+});
+
+// ❌ WRONG: Mock doesn't match contract
+const mockPhoto = { id: '123' }; // Missing required fields
+```
+
+### 3. Error Responses Must Use Shared Error Types
+```typescript
+// ✅ CORRECT: Use shared error interface
+import { ApiError } from '../../src/types/api.types';
+
+it('should return proper error format', async () => {
+  const response = await request(app)
+    .get('/api/invalid')
+    .expect(404);
+    
+  const error = response.body as ApiError;
+  expect(error.error).toBeDefined();
+  expect(error.code).toBeDefined();
+});
+```
+
+## Implementation Order for New Features
+
+### Step 1: Define API Contract (OpenAPI)
+```yaml
+# In contracts/openapi.yaml
+components:
+  schemas:
+    NewFeature:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+```
+
+### Step 2: Generate Shared Types
+```typescript
+// In src/types/api.types.ts
+export interface NewFeature {
+  id: string;
+  name: string;
+}
+```
+
+### Step 3: Write Contract Tests Using Shared Types
+```typescript
+import { NewFeature } from '../../src/types/api.types';
+
+it('should return new feature data', async () => {
+  const response = await request(app).get('/api/new-feature');
+  const feature = response.body as NewFeature;
+  expect(feature.id).toBeDefined();
+});
+```
+
+### Step 4: Implement Using Same Types
+```typescript
+// Controller uses same types as tests
+@Get()
+async getNewFeature(): Promise<NewFeature> {
+  return this.service.getFeature();
+}
+```
+
+## Benefits of This Approach
+
+1. **Contract Compliance**: Tests verify actual OpenAPI contract adherence
+2. **Type Safety**: Compiler catches contract violations immediately  
+3. **Consistency**: Same types used across tests, services, controllers
+4. **Refactoring Safety**: API changes propagate through entire codebase
+5. **Documentation**: Types serve as living API documentation
+6. **IDE Support**: Full autocomplete and error detection
+
+## Common Anti-Patterns to Avoid
+
+### ❌ Don't: Create test-specific types
+```typescript
+// Wrong - creates divergence from API contract
+interface TestPhotoData {
+  id: string;
+  name: string; // API uses 'filename', not 'name'
+}
+```
+
+### ❌ Don't: Use `any` types
+```typescript
+// Wrong - loses all type safety
+const photo: any = response.body;
+```
+
+### ❌ Don't: Skip type assertions
+```typescript
+// Wrong - no compile-time checking
+expect(response.body.photos).toBeDefined();
+```
+
+## Rule Summary
+**Every test MUST import and use shared API types. Never define local interfaces when API contracts exist. This ensures tests validate actual API compliance, not arbitrary test expectations.**

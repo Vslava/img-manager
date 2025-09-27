@@ -1,0 +1,173 @@
+---
+description: "Rule for distinguishing between Unit, Contract, Integration, and E2E tests to prevent conceptual confusion"
+globs: "**/*spec.ts,**/*test.ts,**/*e2e-spec.ts"
+alwaysApply: false
+---
+
+# Test Types Classification Rule
+
+## Overview
+This rule defines clear boundaries between different types of tests to prevent conceptual confusion and ensure proper naming conventions.
+
+## Test Type Definitions
+
+### 1. **Unit Tests** (`.spec.ts`)
+- **Purpose**: Test individual functions, classes, or modules in isolation
+- **Scope**: Single component without external dependencies
+- **Location**: Adjacent to source code (`src/`) or in `test/unit/`
+- **Mocking**: Heavy use of mocks for all dependencies
+- **Example**: Testing a service method with mocked repository
+
+### 2. **Contract Tests** (`.spec.ts`)
+- **Purpose**: Verify API endpoints conform to their OpenAPI/contract specifications
+- **Scope**: HTTP request/response validation against schemas
+- **Location**: `test/contract/`
+- **App Context**: Uses real NestJS app instance but may mock services
+- **Focus**: Request/response structure, status codes, data types
+- **Example**: Testing that `GET /api/photos` returns correct schema structure
+- **Command**: `npm run test:contract`
+
+### 3. **Integration Tests** (`.spec.ts` or `.integration.spec.ts`)
+- **Purpose**: Test interaction between multiple components working together
+- **Scope**: Multiple modules, services, or layers without full app context
+- **Location**: `test/integration/`
+- **Database**: May use test database or in-memory alternatives
+- **Example**: Testing service + repository + database interaction
+- **Command**: `npm run test:integration` (if separate config)
+
+### 4. **End-to-End (E2E) Tests** (`.e2e-spec.ts`)
+- **Purpose**: Test complete user workflows from frontend to backend to database
+- **Scope**: Full application stack as a black box
+- **Location**: `test/` (backend) or `e2e/` (project root)
+- **Environment**: Real or test environment with actual database
+- **User Perspective**: Simulates real user interactions
+- **Example**: Upload photo through UI, verify it appears in gallery, delete it
+- **Command**: `npm run test:e2e`
+
+## Critical Distinctions
+
+### Contract vs E2E Tests
+- **Contract**: ✅ API schema validation, ❌ User workflows
+- **E2E**: ✅ User workflows, ✅ Full stack integration
+
+### Integration vs Unit Tests  
+- **Unit**: ✅ Single component, ✅ Heavy mocking
+- **Integration**: ✅ Multiple components, ✅ Minimal mocking
+
+### Integration vs E2E Tests
+- **Integration**: ✅ Component interaction, ❌ UI layer
+- **E2E**: ✅ UI interaction, ✅ Complete user journey
+
+## File Naming Conventions
+
+| Test Type | Extension | Location | Jest Config |
+|-----------|-----------|----------|-------------|
+| Unit | `.spec.ts` | `src/` or `test/unit/` | Default jest config |
+| Contract | `.spec.ts` | `test/contract/` | `jest-contract.json` |
+| Integration | `.spec.ts` | `test/integration/` | `jest-integration.json` |
+| E2E | `.e2e-spec.ts` | `test/` | `jest-e2e.json` |
+
+## Common Mistakes to Avoid
+
+### ❌ Wrong: Calling Contract Tests "E2E"
+- Contract tests check API compliance, not user workflows
+- They don't test frontend-to-backend integration
+
+### ❌ Wrong: Using E2E naming for Integration Tests
+- E2E specifically means full user workflow testing
+- Integration tests focus on component interaction
+
+### ❌ Wrong: Testing API endpoints as Unit Tests
+- API endpoints involve HTTP layer, routing, controllers
+- This is integration/contract testing, not unit testing
+
+## When to Use Each Type
+
+### Use **Unit Tests** when:
+- Testing business logic functions
+- Testing utility functions
+- Testing service methods with mocked dependencies
+- Fast feedback loop needed
+
+### Use **Contract Tests** when:
+- Validating API endpoints match specifications
+- Ensuring request/response schemas are correct
+- Testing API error handling and status codes
+- OpenAPI compliance verification
+
+### Use **Integration Tests** when:
+- Testing service + repository interaction
+- Testing middleware chains
+- Testing database operations
+- Testing component communication
+
+### Use **E2E Tests** when:
+- Testing complete user scenarios
+- Validating user workflows across full stack
+- Testing UI + API + Database integration
+- Acceptance testing from user perspective
+
+## NPM Scripts Convention
+
+```json
+{
+  "test": "jest",                           // Unit tests
+  "test:contract": "jest --config ./test/jest-contract.json",
+  "test:integration": "jest --config ./test/jest-integration.json", 
+  "test:e2e": "jest --config ./test/jest-e2e.json"
+}
+```
+
+## Examples
+
+### ✅ Correct Contract Test
+```typescript
+// test/contract/photos-get.spec.ts
+describe('Contract: GET /api/photos', () => {
+  it('should return photos array matching OpenAPI schema', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/api/photos')
+      .expect(200);
+    
+    expect(response.body).toHaveProperty('photos');
+    expect(response.body).toHaveProperty('totalCount');
+    // ... schema validation
+  });
+});
+```
+
+### ✅ Correct E2E Test  
+```typescript
+// test/photo-management.e2e-spec.ts
+describe('Photo Management E2E', () => {
+  it('should allow user to upload, view, and delete photo', async () => {
+    // 1. Upload photo via API
+    const uploadResponse = await request(app.getHttpServer())
+      .post('/api/photos')
+      .attach('files', photoBuffer, 'test.jpg');
+    
+    // 2. Verify photo appears in gallery
+    const galleryResponse = await request(app.getHttpServer())
+      .get('/api/photos');
+    expect(galleryResponse.body.photos).toContainEqual(
+      expect.objectContaining({ id: uploadResponse.body.uploaded[0].id })
+    );
+    
+    // 3. Delete photo
+    await request(app.getHttpServer())
+      .delete(`/api/photos/${uploadResponse.body.uploaded[0].id}`)
+      .expect(204);
+    
+    // 4. Verify photo is gone
+    const finalGalleryResponse = await request(app.getHttpServer())
+      .get('/api/photos');
+    expect(finalGalleryResponse.body.photos).not.toContainEqual(
+      expect.objectContaining({ id: uploadResponse.body.uploaded[0].id })
+    );
+  });
+});
+```
+
+## Summary
+
+**Remember**: Test classification is about **PURPOSE** and **SCOPE**, not just naming conventions. Each test type serves a specific validation need in the testing pyramid.

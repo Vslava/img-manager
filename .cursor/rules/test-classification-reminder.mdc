@@ -1,0 +1,28 @@
+---
+description: "Quick reminder about test type classification to prevent confusion between Contract and E2E tests"
+globs: "test/**/*.ts,test/**/*.spec.ts,test/**/*.e2e-spec.ts"
+alwaysApply: true
+---
+
+# Test Classification Quick Reference
+
+## Critical: Never confuse test types
+
+- **Contract Tests** (`.spec.ts` in `test/contract/`): API schema validation against OpenAPI specs
+- **E2E Tests** (`.e2e-spec.ts`): Complete user workflows from UI to database  
+- **Integration Tests** (`.spec.ts` in `test/integration/`): Component interaction testing
+- **Unit Tests** (`.spec.ts` in `src/` or `test/unit/`): Isolated component testing with mocks
+
+## Commands
+- `npm run test:contract` - Contract tests only
+- `npm run test:e2e` - E2E tests only  
+- `npm run test:integration` - Integration tests only
+- `npm test` - Unit tests only
+
+**Remember**: Contract tests check API compliance, NOT user workflows!
+
+**Important**: All tests MUST use shared API types from `src/types/api.types.ts` - never define local interfaces!
+
+For detailed examples, see:
+- `.cursor/rules/test-types-classification.mdc` (test type definitions)
+- `.cursor/rules/test-generation-with-shared-types.mdc` (shared types usage)

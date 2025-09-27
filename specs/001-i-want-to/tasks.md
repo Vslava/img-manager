@@ -30,6 +30,14 @@
 - **Frontend**: `frontend/src/`, `frontend/test/`  
 - **Database**: SQLite file at `./data/gallery.db` (relative to backend directory)
 
+## Test Generation Requirements (MANDATORY)
+- **Contract-First Testing**: All tests MUST use shared API types from OpenAPI contracts
+- **No Local Interfaces**: Never define test-specific types when API contracts exist
+- **Type Safety**: All response assertions must use typed interfaces (`as PhotosListResponse`)
+- **Shared Types Location**: Backend uses `src/types/api.types.ts`, Frontend uses `src/types/api.ts`
+- **Implementation Order**: 1) OpenAPI Contract → 2) Shared Types → 3) Failing Tests → 4) Implementation
+- **Test Type Separation**: Contract (schema validation) ≠ Integration (component interaction) ≠ E2E (user workflows)
+
 ## Phase 3.1: Setup
 - [x] T001 Create monorepo structure with backend/ and frontend/ directories
 - [x] T002 [P] Initialize NestJS project with TypeScript in backend/
@@ -40,7 +48,7 @@
 
 ## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
 **CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-- [ ] T007 [P] Contract test GET /api/photos in backend/test/contract/photos-get.spec.ts
+- [x] T007 [P] Contract test GET /api/photos in backend/test/contract/photos-get.spec.ts
 - [ ] T008 [P] Contract test POST /api/photos in backend/test/contract/photos-post.spec.ts  
 - [ ] T009 [P] Contract test GET /api/photos/{id} in backend/test/contract/photos-get-by-id.spec.ts
 - [ ] T010 [P] Contract test DELETE /api/photos/{id} in backend/test/contract/photos-delete.spec.ts
@@ -51,8 +59,9 @@
 - [ ] T015 [P] Integration test photo deletion in frontend/src/components/PhotoGrid/PhotoGrid.delete.test.tsx
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
+- [x] T015.0 [P] Create shared API types from OpenAPI schema in backend/src/types/api.types.ts
 - [ ] T015.1 [P] Generate TypeScript interfaces from OpenAPI schema in frontend/src/types/api.ts
-- [ ] T016 [P] Photo entity with TypeORM decorators in backend/src/entities/Photo.entity.ts
+- [ ] T016 [P] Photo entity implementing Photo interface with TypeORM decorators in backend/src/entities/Photo.entity.ts
 - [ ] T017 [P] Photo repository interface in backend/src/repositories/photo.repository.ts
 - [ ] T018 PhotoService CRUD operations in backend/src/services/photo.service.ts
 - [ ] T019 [P] File validation utilities in backend/src/utils/file-validation.utils.ts
