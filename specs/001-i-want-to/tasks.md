@@ -33,7 +33,7 @@
 ## Phase 3.1: Setup
 - [x] T001 Create monorepo structure with backend/ and frontend/ directories
 - [x] T002 [P] Initialize NestJS project with TypeScript in backend/
-- [ ] T003 [P] Initialize React project with TypeScript in frontend/
+- [x] T003 [P] Initialize React project with TypeScript in frontend/
 - [ ] T004 [P] Configure TypeORM with SQLite in backend/src/config/database.config.ts
 - [ ] T005 [P] Configure ESLint and Prettier for backend/
 - [ ] T006 [P] Configure ESLint and Prettier for frontend/
