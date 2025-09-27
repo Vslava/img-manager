@@ -1,0 +1,20 @@
+---
+description: "Rule for strict adherence to TDD methodology in Cursor IDE for TypeScript"
+globs: "**/*.ts"
+alwaysApply: true
+---
+
+# TDD Principles for Cursor IDE (TypeScript)
+
+1. Implement only the minimal code necessary to pass the current tests.
+2. Do not add extra logic, optimizations, or error handling unless explicitly covered by tests.
+3. Use the simplest correct approach to satisfy all test cases.
+4. If a test expects exceptions, implement exactly that behavior.
+5. Follow only the functionality defined by tests without assumptions.
+6. Incrementally refine implementation when new tests are added.
+7. Follow TypeScript best practices while keeping the solution minimal.
+8. If multiple valid implementations exist, choose the simplest one.
+9. The implementation should pass all provided tests before completion.
+10. Do not add functionality beyond what tests explicitly require.
+
+Do not generate implementation code before tests. Follow TDD: test → implementation → refactor → repeat.

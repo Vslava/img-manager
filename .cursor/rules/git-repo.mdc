@@ -1,0 +1,6 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+Don't create any inner git repos. All code has to be in a single repo.

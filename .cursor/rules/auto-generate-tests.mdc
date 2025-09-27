@@ -1,0 +1,20 @@
+---
+description: "Rule for automatically generating tests before implementation code in Cursor IDE for TypeScript"
+globs: "**/*.ts"
+alwaysApply: true
+---
+
+# Auto-generate Tests Before Code (TypeScript)
+
+1. For every new feature or function, first generate comprehensive test cases defining expected behavior.
+2. Do not write any implementation code until tests are fully defined.
+3. Tests should cover normal cases, edge cases, and error scenarios.
+4. After test creation, implement minimal code to pass these tests.
+5. Strictly follow TDD: write test → pass test → refactor → repeat.
+6. Ensure tests are clear, maintainable, and automated.
+7. Use TypeScript-compatible testing frameworks like Jest or Mocha.
+8. When modifying code, always add or update tests first before implementation.
+9. Never skip test creation even for small changes or fixes.
+10. Prioritize tests that prevent regressions and clarify requirements.
+
+This rule applies to all coding tasks without exception.
