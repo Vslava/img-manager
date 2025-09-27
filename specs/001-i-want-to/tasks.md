@@ -44,7 +44,7 @@
 - [ ] T008 [P] Contract test POST /api/photos in backend/test/contract/photos-post.spec.ts  
 - [ ] T009 [P] Contract test GET /api/photos/{id} in backend/test/contract/photos-get-by-id.spec.ts
 - [ ] T010 [P] Contract test DELETE /api/photos/{id} in backend/test/contract/photos-delete.spec.ts
-- [ ] T011 [P] Contract test GET /api/uploads/{path} in backend/test/contract/static-files.spec.ts
+- [ ] T011 [P] Contract test GET /api/uploads/{year}/{month}/{day}/{filename} in backend/test/contract/static-files.spec.ts
 - [ ] T012 [P] Integration test photo upload flow in backend/test/integration/upload-flow.spec.ts
 - [ ] T013 [P] Integration test grid display in frontend/src/components/PhotoGrid/PhotoGrid.test.tsx
 - [ ] T014 [P] Integration test fullscreen view and error handling in frontend/src/components/PhotoModal/PhotoModal.test.tsx
@@ -104,7 +104,7 @@ Task: "Contract test GET /api/photos in backend/test/contract/photos-get.spec.ts
 Task: "Contract test POST /api/photos in backend/test/contract/photos-post.spec.ts"
 Task: "Contract test GET /api/photos/{id} in backend/test/contract/photos-get-by-id.spec.ts"
 Task: "Contract test DELETE /api/photos/{id} in backend/test/contract/photos-delete.spec.ts"
-Task: "Contract test GET /api/uploads/{path} in backend/test/contract/static-files.spec.ts"
+Task: "Contract test GET /api/uploads/{year}/{month}/{day}/{filename} in backend/test/contract/static-files.spec.ts"
 
 # Launch T016, T017, T019, T020 entity/utils together:
 Task: "Photo entity with TypeORM decorators in backend/src/entities/Photo.entity.ts"

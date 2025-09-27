@@ -17,7 +17,7 @@ This directory contains the API contract specifications for the Photo Gallery sy
 | `/api/photos` | POST | Upload multiple photo files |
 | `/api/photos/{id}` | GET | Get single photo metadata |
 | `/api/photos/{id}` | DELETE | Delete photo from gallery |
-| `/api/uploads/{path}` | GET | Serve static photo files |
+| `/api/uploads/{year}/{month}/{day}/{filename}` | GET | Serve static photo files |
 
 ### Request/Response Flow
 
